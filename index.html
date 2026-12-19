@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>PAXATA — boutique hotel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="PAXATA — boutique hotel in Tashkent. Choose your room on an interactive 2D floor plan.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%23353640'/%3E%3Ctext x='24' y='33' text-anchor='middle' font-family='serif' font-size='28' fill='%23EAE7E4'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/app.css">
+<script>
+  // apply saved theme before first paint (no flash)
+  try {
+    var t = localStorage.getItem('px_theme');
+    if (t !== 'light' && t !== 'dark') t = 'dark';
+    document.documentElement.dataset.theme = t;
+    var l = localStorage.getItem('px_lang');
+    if (l === 'ru' || l === 'en' || l === 'uz') document.documentElement.lang = l;
+  } catch (e) {}
+</script>
+</head>
+<body>
+<div id="root"></div>
+<script src="./assets/app.js"></script>
+</body>
+</html>
