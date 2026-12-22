@@ -25,8 +25,9 @@ const opts = {
   target: ['es2020'],
   define: {
     'process.env.NODE_ENV': watch ? '"development"' : '"production"',
-    'process.env.SUPABASE_URL': JSON.stringify(pick('SUPABASE_URL')),
-    'process.env.SUPABASE_ANON_KEY': JSON.stringify(pick('SUPABASE_ANON_KEY')),
+    'process.env.SUPABASE_URL': JSON.stringify(pick('SUPABASE_URL') || pick('VITE_SUPABASE_URL')),
+    'process.env.SUPABASE_ANON_KEY': JSON.stringify(
+      pick('SUPABASE_ANON_KEY') || pick('SUPABASE_PUBLISHABLE_KEY') || pick('VITE_SUPABASE_PUBLISHABLE_KEY') || pick('VITE_SUPABASE_ANON_KEY')),
   },
   logLevel: 'info',
 };

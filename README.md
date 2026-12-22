@@ -15,7 +15,7 @@ npm run build    # готовый сайт в dist/ (открывается и �
 2. Dashboard → SQL Editor → вставьте и выполните `supabase/schema.sql` (таблицы rooms, bookings, messages, admins, политики RLS, триггеры, 24 номера).
 3. Authentication → Users → Add user: email и пароль администратора. Затем в SQL Editor выполните (со своим email):
    `insert into public.admins (user_id) select id from auth.users where email = 'you@example.com';`
-4. Скопируйте `.env.example` в `.env` и впишите `SUPABASE_URL` и `SUPABASE_ANON_KEY` (Project Settings → API; anon-ключ публичный, доступ защищён RLS).
+4. Скопируйте `.env.example` в `.env` и вставьте две строки `VITE_SUPABASE_URL` и `VITE_SUPABASE_PUBLISHABLE_KEY` из окна Supabase «Connect» (publishable/anon-ключ публичный, доступ защищён RLS; secret/service_role ключ сюда не вставляйте).
 5. `npm run dev` или `npm run build` — сайт и админка теперь работают с базой.
 
 Без `.env` сайт работает в локальном демо-режиме (localStorage, вход salom / 0000).

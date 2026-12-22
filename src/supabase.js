@@ -26,14 +26,14 @@ export const signIn = (email, password) => authCall('password', { email, passwor
 
 let refreshing = null;
 async function accessToken() {
-  if (!session) return KEY;
+  if (!session) return null; // anonymous: the apikey header alone is enough (new sb_publishable_ keys are not JWTs)
   if (session.expires_at * 1000 - Date.now() < 60_000) {
     refreshing ||= authCall('refresh_token', { refresh_token: session.refresh_token })
       .catch(() => { session = null; persist(); })
       .finally(() => { refreshing = null; });
     await refreshing;
   }
-  return session?.access_token || KEY;
+  return session?.access_token || null;
 }
 
 export async function signOut() {
@@ -44,9 +44,10 @@ export async function signOut() {
 
 // rest('GET', 'rooms?select=*&order=id'); body for POST/PATCH; prefer e.g. 'return=minimal'
 export async function rest(method, path, { body, prefer } = {}) {
+  const token = await accessToken();
   const res = await fetch(`${URL_}/rest/v1/${path}`, {
     method,
-    headers: { apikey: KEY, Authorization: `Bearer ${await accessToken()}`, 'Content-Type': 'application/json', ...(prefer ? { Prefer: prefer } : {}) },
+    headers: { apikey: KEY, ...(token ? { Authorization: `Bearer ${token}` } : {}), 'Content-Type': 'application/json', ...(prefer ? { Prefer: prefer } : {}) },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   const text = await res.text();
