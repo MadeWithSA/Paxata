@@ -93,6 +93,7 @@ export default {
     videoMeta: 'Video', videoH: '10 soniyada PAXATA.', play: 'Videoni ko‘rish', closeLb: 'Ko‘rishni yopish', prev: 'Oldingi', next: 'Keyingi',
   },
   contacts: {
+    errSend: 'Xabarni yuborib bo‘lmadi. Qayta urinib ko‘ring.',
     rows: [['Manzil', 'Toshkent, shahar markazi'], ['Telefon', '+998 (71) 200-00-00'], ['Email', 'hello@paxata.uz'], ['Konsyerj', '24/7']],
     meta: 'Bizni qanday topish mumkin', h: 'Mehmonga keling.', send: 'Yuborish', doneT: 'Xabar yuborildi', doneP: 'Bir kun ichida javob beramiz.',
   },
@@ -102,12 +103,13 @@ export default {
     rights: '© 2026 PAXATA Hotel. Barcha huquqlar himoyalangan.',
   },
   book: {
+    errSend: 'Yuborib bo‘lmadi. Qayta urinib ko‘ring.',
     meta: 'Bron qilish', pick: 'Xonani tanlash', room: 'Xona', roomPh: 'Xonani tanlang', perNight: 'bir kecha', in: 'Kirish', out: 'Chiqish', submit: 'Bron qilish',
     errDates: 'Chiqish sanasi kirishdan keyin bo‘lishi kerak', doneT: 'Ariza qabul qilindi', doneP: 'Konsyerj sanalarni tasdiqlash uchun 15 daqiqa ichida siz bilan bog‘lanadi.',
     chooseRoom: 'Avval xonani tanlang', select: 'Xonani tanlang…', total: 'Jami',
   },
   admin: {
-    login: { meta: 'Boshqaruv paneli', h: 'Kirish', user: 'Login', pass: 'Parol', btn: 'Kirish', err: 'Login yoki parol noto‘g‘ri', hint: 'Demo kirish: salom / 0000', back: '← Saytga' },
+    login: { noAccess: 'Bu akkauntda admin-panelga kirish huquqi yo‘q', meta: 'Boshqaruv paneli', h: 'Kirish', user: 'Login', pass: 'Parol', btn: 'Kirish', err: 'Login yoki parol noto‘g‘ri', hint: 'Demo kirish: salom / 0000', back: '← Saytga' },
     nav: { dash: 'Umumiy ko‘rinish', rooms: 'Xonalar', bookings: 'Arizalar', messages: 'Xabarlar', settings: 'Sozlamalar', site: 'Saytni ochish', logout: 'Chiqish', menu: 'Menyu' },
     title: 'Admin-panel', hello: 'Xush kelibsiz',
     dash: { tiles: { rooms: 'Saytdagi xonalar', free: 'Bo‘sh', busy: 'Band', bookings: 'Arizalar', fresh: 'Yangi', revenue: 'Tasdiqlangan' },
@@ -117,7 +119,7 @@ export default {
       full: 'Rejadagi barcha 24 joy band. Yangisini qo‘shish uchun xonani yashiring.', statuses: { free: 'Bo‘sh', busy: 'Band', off: 'Yashirin' } },
     bk: { st: { new: 'Yangi', ok: 'Tasdiqlangan', no: 'Rad etilgan' }, confirm: 'Tasdiqlash', reject: 'Rad etish', delete: 'O‘chirish', empty: 'Hozircha arizalar yo‘q.', all: 'Hammasi', total: 'Summa', guest: 'Mehmon', dates: 'Sanalar' },
     ms: { empty: 'Hozircha xabarlar yo‘q.', read: 'O‘qilgan', markRead: 'O‘qilgan deb belgilash', fresh: 'Yangi', delete: 'O‘chirish' },
-    set: { appearance: 'Ko‘rinish', language: 'Interfeys tili', theme: 'Mavzu', light: 'Yorug‘', dark: 'Qorong‘i', data: 'Ma’lumotlar', resetRooms: 'Xonalarni tiklash', clear: 'Arizalar va xabarlarni tozalash',
+    set: { noteCloud: 'Ma’lumotlar Supabase’da saqlanadi.', appearance: 'Ko‘rinish', language: 'Interfeys tili', theme: 'Mavzu', light: 'Yorug‘', dark: 'Qorong‘i', data: 'Ma’lumotlar', resetRooms: 'Xonalarni tiklash', clear: 'Arizalar va xabarlarni tozalash',
       demo: 'Demo-ma’lumotlarni yuklash', note: 'Ma’lumotlar shu brauzerda saqlanadi (localStorage).', logout: 'Paneldan chiqish', sure: 'Tasdiqlash uchun yana bosing', done: 'Tayyor' },
   },
 };

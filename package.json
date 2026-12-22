@@ -2,11 +2,13 @@
   "name": "paxata-hotel",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "PAXATA boutique hotel — multi-page React site with admin panel, dark/light themes and RU/EN/UZ languages",
   "scripts": {
     "dev": "node build.mjs --watch",
     "build": "node build.mjs",
-    "preview": "npx serve dist"
+    "preview": "npx serve dist",
+    "schema": "node scripts/gen-schema.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",

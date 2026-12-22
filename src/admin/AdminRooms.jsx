@@ -55,7 +55,7 @@ export default function AdminRooms() {
   }), [rooms, q, fl, st]);
   const editing = rooms.find((r) => r.id === edit);
 
-  const add = () => { const id = actions.addRoom(); if (id) setEdit(id); else setFull(true); };
+  const add = async () => { const id = await actions.addRoom(); if (id) setEdit(id); else setFull(true); };
 
   return (
     <>

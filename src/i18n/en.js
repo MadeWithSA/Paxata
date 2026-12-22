@@ -93,6 +93,7 @@ export default {
     videoMeta: 'Video', videoH: 'PAXATA in 10 seconds.', play: 'Watch the video', closeLb: 'Close viewer', prev: 'Previous', next: 'Next',
   },
   contacts: {
+    errSend: 'Could not send the message. Please try again.',
     rows: [['Address', 'Tashkent, city centre'], ['Phone', '+998 (71) 200-00-00'], ['Email', 'hello@paxata.uz'], ['Concierge', '24/7']],
     meta: 'How to find us', h: 'Come and visit.', send: 'Send', doneT: 'Message sent', doneP: 'We will reply within a day.',
   },
@@ -102,12 +103,13 @@ export default {
     rights: '© 2026 PAXATA Hotel. All rights reserved.',
   },
   book: {
+    errSend: 'Could not send. Please try again.',
     meta: 'Booking', pick: 'Choose a room', room: 'Room', roomPh: 'Choose a room', perNight: 'per night', in: 'Check-in', out: 'Check-out', submit: 'Book now',
     errDates: 'Check-out must be after check-in', doneT: 'Request received', doneP: 'The concierge will contact you within 15 minutes to confirm the dates.',
     chooseRoom: 'Please choose a room first', select: 'Choose a room…', total: 'Total',
   },
   admin: {
-    login: { meta: 'Control panel', h: 'Sign in', user: 'Login', pass: 'Password', btn: 'Sign in', err: 'Wrong login or password', hint: 'Demo access: salom / 0000', back: '← Back to site' },
+    login: { noAccess: 'This account has no admin access', meta: 'Control panel', h: 'Sign in', user: 'Login', pass: 'Password', btn: 'Sign in', err: 'Wrong login or password', hint: 'Demo access: salom / 0000', back: '← Back to site' },
     nav: { dash: 'Overview', rooms: 'Rooms', bookings: 'Bookings', messages: 'Messages', settings: 'Settings', site: 'Open site', logout: 'Sign out', menu: 'Menu' },
     title: 'Admin panel', hello: 'Welcome back',
     dash: { tiles: { rooms: 'Rooms on site', free: 'Available', busy: 'Occupied', bookings: 'Bookings', fresh: 'New', revenue: 'Confirmed' },
@@ -117,7 +119,7 @@ export default {
       full: 'All 24 spots on the plan are in use. Hide a room to add a new one.', statuses: { free: 'Available', busy: 'Occupied', off: 'Hidden' } },
     bk: { st: { new: 'New', ok: 'Confirmed', no: 'Rejected' }, confirm: 'Confirm', reject: 'Reject', delete: 'Delete', empty: 'No bookings yet.', all: 'All', total: 'Total', guest: 'Guest', dates: 'Dates' },
     ms: { empty: 'No messages yet.', read: 'Read', markRead: 'Mark as read', fresh: 'New', delete: 'Delete' },
-    set: { appearance: 'Appearance', language: 'Interface language', theme: 'Theme', light: 'Light', dark: 'Dark', data: 'Data', resetRooms: 'Reset rooms', clear: 'Clear bookings and messages',
+    set: { noteCloud: 'Data is stored in Supabase.', appearance: 'Appearance', language: 'Interface language', theme: 'Theme', light: 'Light', dark: 'Dark', data: 'Data', resetRooms: 'Reset rooms', clear: 'Clear bookings and messages',
       demo: 'Load demo data', note: 'Data is stored in this browser (localStorage).', logout: 'Sign out of the panel', sure: 'Click again to confirm', done: 'Done' },
   },
 };

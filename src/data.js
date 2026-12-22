@@ -33,7 +33,7 @@ export const categoryOf = (room) => (room.kind < 4 ? 'standard' : room.kind < 8 
 
 const CAT_IMG = { standard: 'be', deluxe: 'te', suite: 'fd', penthouse: 'dd' };
 // absolute URL: CSS custom properties resolve relative url() against the stylesheet, not the page
-const BASE = new URL('.', document.baseURI).href;
+const BASE = typeof document === 'undefined' ? './' : new URL('.', document.baseURI).href;
 export const img = (name) => `${BASE}img/${name}.webp`;
 export const roomImage = (room) => img(CAT_IMG[categoryOf(room)]);
 export const GALLERY = ['be', 'te', 'fd', 'dd', 'di', 'fa'];

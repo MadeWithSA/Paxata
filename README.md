@@ -1,17 +1,35 @@
-# React + Vite
+# PAXATA — бутик-отель (React)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Многостраничный сайт: Главная (видео-hero), О нас, 2D-комнаты, Номера (+ страница номера), Мероприятия, СПА и ресторан, Галерея, Контакты, Админ-панель.
+Тёмная/светлая тема, языки RU / EN / UZ (переключатели в шапке и в админке, выбор запоминается).
 
-Currently, two official plugins are available:
+## Запуск
+```
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # готовый сайт в dist/ (открывается и просто двойным кликом по dist/index.html)
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Подключение Supabase
+1. Создайте проект на supabase.com.
+2. Dashboard → SQL Editor → вставьте и выполните `supabase/schema.sql` (таблицы rooms, bookings, messages, admins, политики RLS, триггеры, 24 номера).
+3. Authentication → Users → Add user: email и пароль администратора. Затем в SQL Editor выполните (со своим email):
+   `insert into public.admins (user_id) select id from auth.users where email = 'you@example.com';`
+4. Скопируйте `.env.example` в `.env` и впишите `SUPABASE_URL` и `SUPABASE_ANON_KEY` (Project Settings → API; anon-ключ публичный, доступ защищён RLS).
+5. `npm run dev` или `npm run build` — сайт и админка теперь работают с базой.
 
-## React Compiler
+Без `.env` сайт работает в локальном демо-режиме (localStorage, вход salom / 0000).
+Гости могут только создавать заявки и сообщения; цена, число ночей и статус заявки считаются на сервере (триггер). Читать и менять данные может только пользователь из таблицы `admins`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Админ-панель
+Адрес: `#/admin` (ссылка «Админ-панель» в футере). С Supabase — вход по email/паролю админа; в демо-режиме логин `salom`, пароль `0000`.
+Разделы: Обзор, Номера (поиск, фильтры, правка, скрыть/вернуть), Заявки (подтвердить/отклонить), Сообщения, Настройки.
 
-## Expanding the Oxlint configuration
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
-# Paxata
+## Структура
+- `src/i18n/` — словари ru.js, en.js, uz.js
+- `src/pages/` — страницы сайта; `src/admin/` — админ-панель
+- `src/store.js` — данные и действия; `src/supabase.js` — клиент Supabase (REST + Auth, без зависимостей); `src/data.js` — каталог номеров
+- `supabase/schema.sql` — схема БД (генерируется `npm run schema`)
+- `src/styles/app.css` — стили и темы (переменные CSS)
+- `public/video/hero.mp4` — видео главной; `public/img/` — фото

@@ -3,6 +3,16 @@ import { build, context } from 'esbuild';
 import { cp, mkdir, rm, readFile, writeFile } from 'node:fs/promises';
 
 const watch = process.argv.includes('--watch');
+
+// read .env (KEY=VALUE) without extra dependencies; real environment variables win
+const env = {};
+try {
+  for (const line of (await readFile('.env', 'utf8')).split(/\r?\n/)) {
+    const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/);
+    if (m && !line.trim().startsWith('#')) env[m[1]] = m[2].replace(/^["']|["']$/g, '');
+  }
+} catch { /* no .env: local demo mode */ }
+const pick = (k) => process.env[k] || env[k] || '';
 const opts = {
   entryPoints: ['src/main.jsx'],
   bundle: true,
@@ -13,7 +23,11 @@ const opts = {
   minify: !watch,
   sourcemap: watch,
   target: ['es2020'],
-  define: { 'process.env.NODE_ENV': watch ? '"development"' : '"production"' },
+  define: {
+    'process.env.NODE_ENV': watch ? '"development"' : '"production"',
+    'process.env.SUPABASE_URL': JSON.stringify(pick('SUPABASE_URL')),
+    'process.env.SUPABASE_ANON_KEY': JSON.stringify(pick('SUPABASE_ANON_KEY')),
+  },
   logLevel: 'info',
 };
 

@@ -31,16 +31,22 @@ function BookingModal({ roomId, onClose }) {
   const [phone, setPhone] = useState('');
   const [err, setErr] = useState('');
   const [done, setDone] = useState(false);
+  const [busy, setBusy] = useState(false);
   const today = new Date().toISOString().slice(0, 10);
   const room = rooms.find((r) => r.id === Number(rid));
   const nights = from && to && to > from ? Math.round((new Date(to) - new Date(from)) / 864e5) : 0;
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
     if (!room) return setErr(t('book.chooseRoom'));
     if (to <= from) return setErr(t('book.errDates'));
-    actions.addBooking({ roomId: room.id, from, to, name: name.trim(), phone: phone.trim() });
-    setDone(true);
+    setBusy(true);
+    try {
+      await actions.addBooking({ roomId: room.id, from, to, name: name.trim(), phone: phone.trim() });
+      setDone(true);
+    } catch (e2) {
+      setErr(`${t('book.errSend')} ${e2.message || ''}`.trim());
+    } finally { setBusy(false); }
   };
 
   return (
@@ -72,7 +78,7 @@ function BookingModal({ roomId, onClose }) {
               <p className="sum">{t('book.total')}: <b>{money(room.price * nights)}</b> <small>· {nights} {t('common.nights')} × {money(room.price)}</small></p>
             )}
             <p className="err" role="alert">{err}</p>
-            <button className="btn pri" type="submit">{t('book.submit')}</button>
+            <button className="btn pri" type="submit" disabled={busy}>{busy ? '…' : t('book.submit')}</button>
           </form>
         </>
       )}

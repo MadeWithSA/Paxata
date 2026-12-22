@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useI18n } from '../i18n/index.jsx';
 import { Link, navigate, useRoute } from '../router.jsx';
-import { actions, useStore } from '../store.js';
+import { actions, cloud, useStore } from '../store.js';
 import { Crest, LangSwitch, ThemeToggle } from '../components/ui.jsx';
 import Dashboard from './Dashboard.jsx';
 import AdminRooms from './AdminRooms.jsx';
@@ -26,19 +26,20 @@ function Login() {
   const { t } = useI18n();
   const [u, setU] = useState('');
   const [p, setP] = useState('');
-  const [err, setErr] = useState(false);
+  const [err, setErr] = useState('');
+  const [busy, setBusy] = useState(false);
   return (
     <div className="a-login">
       <div className="a-login-tools"><Link to="" className="back">{t('admin.login.back')}</Link><span><LangSwitch /><ThemeToggle /></span></div>
-      <form className="a-login-box form" onSubmit={(e) => { e.preventDefault(); if (!actions.login(u.trim(), p)) setErr(true); }}>
+      <form className="a-login-box form" onSubmit={async (e) => { e.preventDefault(); setBusy(true); const r = await actions.login(u.trim(), p); setBusy(false); if (!r.ok) setErr(r.error === 'forbidden' ? t('admin.login.noAccess') : r.error || t('admin.login.err')); }}>
         <Crest size={56} />
         <span className="meta">{t('admin.login.meta')}</span>
         <h2>{t('admin.login.h')}</h2>
-        <label>{t('admin.login.user')}<input value={u} onChange={(e) => { setU(e.target.value); setErr(false); }} autoComplete="username" required autoFocus /></label>
-        <label>{t('admin.login.pass')}<input type="password" value={p} onChange={(e) => { setP(e.target.value); setErr(false); }} autoComplete="current-password" required /></label>
-        <p className="err" role="alert">{err ? t('admin.login.err') : ''}</p>
-        <button className="btn pri">{t('admin.login.btn')}</button>
-        <p className="hint">{t('admin.login.hint')}</p>
+        <label>{cloud ? t('common.email') : t('admin.login.user')}<input type={cloud ? 'email' : 'text'} value={u} onChange={(e) => { setU(e.target.value); setErr(''); }} autoComplete="username" required autoFocus /></label>
+        <label>{t('admin.login.pass')}<input type="password" value={p} onChange={(e) => { setP(e.target.value); setErr(''); }} autoComplete="current-password" required /></label>
+        <p className="err" role="alert">{err}</p>
+        <button className="btn pri" disabled={busy}>{busy ? '…' : t('admin.login.btn')}</button>
+        {!cloud && <p className="hint">{t('admin.login.hint')}</p>}
       </form>
     </div>
   );

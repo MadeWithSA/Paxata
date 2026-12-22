@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { LANGS, useI18n } from '../i18n/index.jsx';
 import { useTheme } from '../theme.jsx';
-import { actions } from '../store.js';
+import { actions, cloud } from '../store.js';
 import { navigate } from '../router.jsx';
 
 function Confirm({ label, onYes, danger }) {
@@ -34,12 +34,12 @@ export default function AdminSettings() {
       <section className="a-card">
         <h3>{t('admin.set.data')}</h3>
         <div className="stack">
-          <button className="btn" onClick={() => actions.loadDemo()}>{t('admin.set.demo')}</button>
+          {!cloud && <button className="btn" onClick={() => actions.loadDemo()}>{t('admin.set.demo')}</button>}
           <Confirm label={t('admin.set.resetRooms')} onYes={() => actions.resetRooms()} />
           <Confirm danger label={t('admin.set.clear')} onYes={() => actions.clearInbox()} />
           <button className="btn pri" onClick={() => { actions.logout(); navigate('admin'); }}>{t('admin.set.logout')}</button>
         </div>
-        <p className="mute" style={{ marginTop: 16 }}>{t('admin.set.note')}</p>
+        <p className="mute" style={{ marginTop: 16 }}>{cloud ? t('admin.set.noteCloud') : t('admin.set.note')}</p>
       </section>
     </div>
   );
